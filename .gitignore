@@ -1,0 +1,53 @@
+﻿# Virtual Env
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.class
+
+# Env variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test/cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data / DB
+data/chroma/
+data/vectorstore/
+*.db
+*.sqlite
+
+# Private user chats and uploaded PDFs
+/chats/
+data/chats/*
+!data/chats/.gitkeep
+data/tmp/*
+!data/tmp/.gitkeep
