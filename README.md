@@ -12,6 +12,18 @@ AskMyPDF is a Retrieval-Augmented Generation (RAG) chatbot. It handles normal te
 
 [Numbers](#-by-the-numbers) · [How it works](#-how-it-works) · [Design decisions](#-design-decisions) · [Getting started](#-getting-started) · [Limitations](#-limitations)
 
+## 📸 Screenshots
+
+**Ask questions and follow-ups about your PDF**
+
+![Chat answering two questions about a machine learning PDF](docs/images/chat.png)
+
+**Upload screen**
+
+![AskMyPDF upload screen](docs/images/upload.png)
+
+<sub>Demo recorded with a sample PDF and the `ministral-8b-latest` model.</sub>
+
 ## 📊 By the numbers
 
 | Metric | Value |
