@@ -4,10 +4,33 @@
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![LangChain](https://img.shields.io/badge/RAG-LangChain-1C3C3C)
 ![Mistral AI](https://img.shields.io/badge/LLM-Mistral_AI-FA520F)
+![Tests](https://img.shields.io/badge/tests-21_passing-2EA44F)
 
 **Upload a PDF, ask questions, and get answers based on what the document says.**
 
 AskMyPDF is a Retrieval-Augmented Generation (RAG) chatbot. It handles normal text PDFs as well as scanned ones, using OCR when a PDF has no readable text.
+
+[Numbers](#-by-the-numbers) · [How it works](#-how-it-works) · [Design decisions](#-design-decisions) · [Getting started](#-getting-started) · [Limitations](#-limitations)
+
+## 📊 By the numbers
+
+| Metric | Value |
+|---|---|
+| Application code | **~1,300 lines** across **8 modules** |
+| Unit tests | **21**, all passing |
+| PDF capacity | **500 chunks**, about **165 dense pages** (3,000 characters each) |
+| Context per question | Top **5 chunks**, up to **7,500 characters** |
+| Conversation memory | Last **10 exchanges** |
+| Mistral chat calls | **1** for the first question, **2** for each follow-up |
+
+**Local speed** (measured on an Apple M5):
+
+| Step | Input | Median time |
+|---|---|---|
+| Clean and chunk text | 100 pages → 300 chunks | **3.4 ms** |
+| FAISS top-5 search | 500 vectors, 1,024 dimensions | **0.03 ms** |
+
+These were measured with synthetic text and random vectors. They leave out PDF reading, OCR and Mistral API calls, which take up most of the real response time. Answer accuracy has not been benchmarked yet.
 
 ## ✨ Features
 
@@ -35,6 +58,17 @@ flowchart LR
     I --> J[Mistral LLM]
     J --> K[Answer]
 ```
+
+## 🧩 Design decisions
+
+| Decision | Why |
+|---|---|
+| OCR only when a PDF has under 15 readable characters | OCR is slow, so text PDFs skip it |
+| 1,500-character chunks with 200 overlap | Keeps enough context, and avoids losing sentences at chunk edges |
+| Rewrite follow-up questions before searching | "Explain that again" finds nothing useful by itself |
+| Temperature of 0.2 | Keeps answers close to the document |
+| Limit of 500 chunks | Keeps embedding cost and time under control |
+| FAISS in memory | Needs no database server and suits one PDF per session |
 
 ## 🛠️ Tech stack
 
@@ -139,6 +173,8 @@ MISTRAL_API_KEY=dummy-key-for-tests python -m pytest tests
 ## ⚠️ Limitations
 
 - One PDF at a time; password-protected PDFs aren't supported
+- Only the first 500 chunks are indexed, so the end of a very long PDF may be missed
+- A PDF that mixes text and scanned pages is treated as text, so its scanned pages are skipped
 - OCR is set to English
 - The index is in memory, so upload the PDF again after a restart
 
